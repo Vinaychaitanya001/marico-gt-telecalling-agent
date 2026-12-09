@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "order_id": "ORD-20261120-R003-9E83FF",
+  "source": "AI_TELECALLING_AGENT",
+  "call_id": "CALL-30F57C5120",
+  "business_date": "2026-11-20",
+  "retailer": {
+    "retailer_id": "R003",
+    "retailer_name": "Friends Provisions",
+    "city": "Delhi",
+    "state": "Delhi"
+  },
+  "distributor_id": "D001",
+  "currency": "INR",
+  "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+  "lines": [
+    {
+      "line_no": 1,
+      "sku_id": "P009",
+      "product_name": "Saffola Oats",
+      "pack_size": "500 g",
+      "selling_unit": "piece",
+      "quantity_units": 13,
+      "unit_billing_price_inr": 152,
+      "line_value_inr": 1976
+    },
+    {
+      "line_no": 2,
+      "sku_id": "P001",
+      "product_name": "Parachute Coconut Oil",
+      "pack_size": "500 ml",
+      "selling_unit": "piece",
+      "quantity_units": 6,
+      "unit_billing_price_inr": 176,
+      "line_value_inr": 1056
+    },
+    {
+      "line_no": 3,
+      "sku_id": "P013",
+      "product_name": "Livon Serum",
+      "pack_size": "50 ml",
+      "selling_unit": "piece",
+      "quantity_units": 5,
+      "unit_billing_price_inr": 84,
+      "line_value_inr": 420
+    }
+  ],
+  "total_units": 24,
+  "order_value_inr": 3452,
+  "confirmation": {
+    "status": "CONFIRMED",
+    "summary_id": "SUM-0B07CA662D77",
+    "confirmation_utterance": "Haan, confirm kar dijiye.",
+    "read_back_turn_index": 9,
+    "confirmation_turn_index": 10,
+    "confirmed_at": "2026-12-08T12:59:42+00:00"
+  },
+  "call_metadata": {
+    "simulated_call_time": "16:00",
+    "preferred_language": "Hindi",
+    "tts_language": "Hindi",
+    "tts_fallback_applied": false
+  }
+}
