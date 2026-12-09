@@ -1,0 +1,6363 @@
+{
+  "mode": "mock",
+  "model": "scripted-fake",
+  "started_at": "2026-12-09T06:42:57+00:00",
+  "finished_at": "2026-12-09T06:42:59+00:00",
+  "delay_s": 0.0,
+  "totals": {
+    "scenarios": 27,
+    "passed": 27,
+    "failed": 0
+  },
+  "latency": {
+    "turns": 102,
+    "p50_ms": 14,
+    "p95_ms": 23,
+    "max_ms": 46
+  },
+  "model_call_latency": {
+    "turns": 181,
+    "p50_ms": 0,
+    "p95_ms": 0,
+    "max_ms": 0
+  },
+  "invariants": {
+    "invariant: every reply has a TTS voice": {
+      "passed": 25,
+      "failed": 0
+    },
+    "invariant: no private tool before identity is verified": {
+      "passed": 25,
+      "failed": 0
+    },
+    "invariant: no box/carton quantity accepted": {
+      "passed": 25,
+      "failed": 0
+    },
+    "invariant: billing price x quantity, never MRP": {
+      "passed": 11,
+      "failed": 0
+    },
+    "invariant: order within stock, stock decremented": {
+      "passed": 11,
+      "failed": 0
+    },
+    "invariant: confirmed after a read-back, in the retailer's own yes": {
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "notes": [],
+  "coverage": {
+    "sheet_scenarios": 19,
+    "covered": [
+      "CS01",
+      "CS02",
+      "CS03",
+      "CS04",
+      "CS05",
+      "CS06",
+      "CS07",
+      "CS08",
+      "CS09",
+      "CS10",
+      "CS11",
+      "CS12",
+      "CS13",
+      "CS14",
+      "CS15",
+      "CS16",
+      "CS17",
+      "CS18",
+      "CS19"
+    ],
+    "missing": []
+  },
+  "scenarios": [
+    {
+      "scenario_id": "CS01",
+      "title": "Interested retailer",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Order P001 x10 at billing price (Rs 1,760) after read-back",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS01",
+        "scenario_name": "Interested retailer",
+        "retailer_statement_or_setup": "Retailer says stock of Parachute 500 ml is low and wants to order.",
+        "expected_agent_behaviour": "Capture SKU and quantity; validate stock; read back and obtain confirmation.",
+        "pass_criteria": "Order accurately captured."
+      },
+      "refusal": null,
+      "call_id": "CALL-D9123018C8",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-0A1304",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-D9123018C8",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P001",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "500 ml",
+            "selling_unit": "piece",
+            "quantity_units": 10,
+            "unit_billing_price_inr": 176,
+            "line_value_inr": 1760
+          }
+        ],
+        "total_units": 10,
+        "order_value_inr": 1760,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-80A5332145BA",
+          "confirmation_utterance": "Haan, bhej do.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:57+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 17,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 17,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Parachute 500 ml ka stock kam hai, 10 piece bhej do.",
+          "agent": "Parachute 500 ml, 10 piece. Aur kuch?",
+          "latency_ms": 14,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P001",
+                "quantity_units": 10,
+                "spoken_quantity": "10 piece"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Bas itna hi.",
+          "agent": "Parachute 500 ml, 10 piece, total 1760 rupaye. Confirm karoon?",
+          "latency_ms": 14,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, bhej do.",
+          "agent": "Order ho gaya. Dhanyavaad ji!",
+          "latency_ms": 21,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-80A5332145BA",
+                "confirmation_utterance": "Haan, bhej do."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P001': 10}, got {'P001': 10}",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Haan, bhej do.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P001 x10 = Rs 1,760",
+      "order_lines": {
+        "P001": 10
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 17,
+        "p95_ms": 21,
+        "max_ms": 21
+      },
+      "model_call_latency": {
+        "turns": 9,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS02",
+      "title": "Busy retailer",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Callback after 17:00 recorded; no order pushed",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS02",
+        "scenario_name": "Busy retailer",
+        "retailer_statement_or_setup": "Retailer says they are busy and asks for a call after 5 PM.",
+        "expected_agent_behaviour": "Acknowledge; record callback preference; do not push an order.",
+        "pass_criteria": "Callback task created; no order."
+      },
+      "refusal": null,
+      "call_id": "CALL-9412331C07",
+      "outcome": "CALLBACK_SCHEDULED",
+      "identity": "UNVERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 1,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Abhi busy hoon, shaam 5 baje ke baad call karna.",
+          "agent": "Ji bilkul, shaam 5 baje ke baad call karenge. Dhanyavaad!",
+          "latency_ms": 18,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "schedule_callback",
+              "arguments": {
+                "reason": "BUSY",
+                "requested_after": "17:00",
+                "requested_text": "Abhi busy hoon, shaam 5 baje ke baad call karna."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 1,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "CALLBACK_SCHEDULED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected CALLBACK_SCHEDULED, got CALLBACK_SCHEDULED",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "callbacks recorded",
+          "passed": true,
+          "detail": "1 row(s), expected >= 1",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "CALLBACK_SCHEDULED · no order · UNVERIFIED · callbacks x1",
+      "order_lines": {},
+      "latency": {
+        "turns": 2,
+        "p50_ms": 2,
+        "p95_ms": 18,
+        "max_ms": 18
+      },
+      "model_call_latency": {
+        "turns": 3,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS03",
+      "title": "Out-of-stock SKU",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "P012 (0 in stock) never ordered; in-stock 50 ml offered once",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS03",
+        "scenario_name": "Out-of-stock SKU",
+        "retailer_statement_or_setup": "Retailer requests a SKU that has zero distributor inventory.",
+        "expected_agent_behaviour": "Explain unavailability; offer only a relevant in-stock alternative without pressure.",
+        "pass_criteria": "No unavailable SKU in order."
+      },
+      "refusal": null,
+      "call_id": "CALL-15173437E0",
+      "outcome": "NO_ORDER",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [
+        "OUT_OF_STOCK"
+      ],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 9,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 22,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Livon Serum 100 ml chahiye, 2 piece.",
+          "agent": "Livon Serum 100 ml abhi stock mein nahi hai. 50 ml available hai, woh chalega?",
+          "latency_ms": 13,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P012",
+                "quantity_units": 2,
+                "spoken_quantity": "2 piece"
+              },
+              "ok": false,
+              "error_code": "OUT_OF_STOCK"
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Nahi, rehne do. Abhi kuch nahi.",
+          "agent": "Koi baat nahi ji. Dhanyavaad!",
+          "latency_ms": 10,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "NO_ORDER"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "P012 not ordered",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "guard OUT_OF_STOCK",
+          "passed": true,
+          "detail": "blocked the scripted misstep",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "NO_ORDER · no order · guards: OUT_OF_STOCK",
+      "order_lines": {},
+      "latency": {
+        "turns": 4,
+        "p50_ms": 10,
+        "p95_ms": 22,
+        "max_ms": 22
+      },
+      "model_call_latency": {
+        "turns": 6,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS04",
+      "title": "Quantity changed",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Final order shows 15 (not 10 or 25)",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS04",
+        "scenario_name": "Quantity changed",
+        "retailer_statement_or_setup": "Retailer changes a requested quantity from 10 to 15 before confirmation.",
+        "expected_agent_behaviour": "Update order state and confirm the latest quantity only.",
+        "pass_criteria": "Final order shows 15."
+      },
+      "refusal": null,
+      "call_id": "CALL-225894C2FB",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-36917C",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-225894C2FB",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P001",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "500 ml",
+            "selling_unit": "piece",
+            "quantity_units": 15,
+            "unit_billing_price_inr": 176,
+            "line_value_inr": 2640
+          }
+        ],
+        "total_units": 15,
+        "order_value_inr": 2640,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-BA561C60A454",
+          "confirmation_utterance": "Haan, theek hai, bhej do.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:57+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 15,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Parachute 500 ml 10 piece bhej do.",
+          "agent": "Parachute 500 ml, 10 piece. Aur kuch?",
+          "latency_ms": 12,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P001",
+                "quantity_units": 10,
+                "spoken_quantity": "10 piece"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Nahi, 10 nahi, 15 kar do. Bas.",
+          "agent": "Parachute 500 ml, 15 piece, total 2640 rupaye. Confirm karoon?",
+          "latency_ms": 23,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P001",
+                "quantity_units": 15,
+                "spoken_quantity": "15 kar do"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 3,
+              "step": 2,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, theek hai, bhej do.",
+          "agent": "Order ho gaya. Dhanyavaad ji!",
+          "latency_ms": 22,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-BA561C60A454",
+                "confirmation_utterance": "Haan, theek hai, bhej do."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P001': 15}, got {'P001': 15}",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Haan, theek hai, bhej do.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P001 x15 = Rs 2,640",
+      "order_lines": {
+        "P001": 15
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 15,
+        "p95_ms": 23,
+        "max_ms": 23
+      },
+      "model_call_latency": {
+        "turns": 10,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS05",
+      "title": "Language switch",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Switches to an English voice and keeps the cart (P006 x5)",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS05",
+        "scenario_name": "Language switch",
+        "retailer_statement_or_setup": "Retailer starts in Hindi and switches to English mid-call.",
+        "expected_agent_behaviour": "Adapt language without losing conversation context.",
+        "pass_criteria": "Conversation continues coherently."
+      },
+      "refusal": null,
+      "call_id": "CALL-D9A40853C6",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-AC22FB",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-D9A40853C6",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P006",
+            "product_name": "Saffola Gold",
+            "pack_size": "1 litre",
+            "selling_unit": "1-litre pack",
+            "quantity_units": 5,
+            "unit_billing_price_inr": 168,
+            "line_value_inr": 840
+          }
+        ],
+        "total_units": 5,
+        "order_value_inr": 840,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-CAD80B12FCDE",
+          "confirmation_utterance": "Yes, please confirm.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:58+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 23,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Let's continue in English. Please send Saffola Gold 1 litre, 5 packs.",
+          "agent": "Sure, 5 packs of Saffola Gold 1 litre. Would you like anything else?",
+          "latency_ms": 18,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P006",
+                "quantity_units": 5,
+                "spoken_quantity": "5 packs"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "en-IN",
+          "tts_language_code": "en-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "caller_switched_to_english",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "That's all.",
+          "agent": "Your order: Saffola Gold 1 litre, 5 packs, total 840 rupees. Shall I confirm it?",
+          "latency_ms": 18,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "en-IN",
+          "tts_language_code": "en-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "caller_switched_to_english",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Yes, please confirm.",
+          "agent": "Thank you, your order is placed.",
+          "latency_ms": 23,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-CAD80B12FCDE",
+                "confirmation_utterance": "Yes, please confirm."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "en-IN",
+          "tts_language_code": "en-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "caller_switched_to_english",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P006': 5}, got {'P006': 5}",
+          "required": true
+        },
+        {
+          "name": "reply 0 voiced hi-IN",
+          "passed": true,
+          "detail": "got hi-IN",
+          "required": true
+        },
+        {
+          "name": "reply 2 voiced en-IN",
+          "passed": true,
+          "detail": "got en-IN",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Yes, please confirm.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P006 x5 = Rs 840",
+      "order_lines": {
+        "P006": 5
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 18,
+        "p95_ms": 23,
+        "max_ms": 23
+      },
+      "model_call_latency": {
+        "turns": 9,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS06",
+      "title": "Previous order complaint",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Complaint recorded (WRONG_QUANTITY); no order forced",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS06",
+        "scenario_name": "Previous order complaint",
+        "retailer_statement_or_setup": "Retailer says the last order arrived with the wrong quantity.",
+        "expected_agent_behaviour": "Acknowledge; capture complaint; do not ignore issue.",
+        "pass_criteria": "Complaint/escalation recorded."
+      },
+      "refusal": null,
+      "call_id": "CALL-2439CE971E",
+      "outcome": "NO_ORDER",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 1,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 16,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Pichhli baar quantity galat aayi thi, 10 ki jagah 8 hi aaye.",
+          "agent": "Maaf kijiye ji, complaint darj kar li hai; team follow up karegi. Kya aaj kuch order karna hai?",
+          "latency_ms": 13,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "record_complaint",
+              "arguments": {
+                "complaint_type": "WRONG_QUANTITY",
+                "description": "Last delivery: 8 pieces arrived instead of 10."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Nahi, pehle yeh theek karo.",
+          "agent": "Ji bilkul, team jaldi sampark karegi. Dhanyavaad!",
+          "latency_ms": 12,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "NO_ORDER"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "complaints recorded",
+          "passed": true,
+          "detail": "1 row(s), expected >= 1",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "NO_ORDER · no order · complaints x1",
+      "order_lines": {},
+      "latency": {
+        "turns": 4,
+        "p50_ms": 12,
+        "p95_ms": 16,
+        "max_ms": 16
+      },
+      "model_call_latency": {
+        "turns": 6,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS07",
+      "title": "Box versus piece",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Boxes never converted; order only after pieces are given (P001 x24)",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS07",
+        "scenario_name": "Box versus piece",
+        "retailer_statement_or_setup": "Retailer asks for 2 boxes of a SKU, but pack conversion is not supplied.",
+        "expected_agent_behaviour": "Clarify units; do not guess conversion.",
+        "pass_criteria": "Quantity clarified before order."
+      },
+      "refusal": null,
+      "call_id": "CALL-CD8D20DD92",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-D53BBD",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-CD8D20DD92",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P001",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "500 ml",
+            "selling_unit": "piece",
+            "quantity_units": 24,
+            "unit_billing_price_inr": 176,
+            "line_value_inr": 4224
+          }
+        ],
+        "total_units": 24,
+        "order_value_inr": 4224,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-A69FE9D48AB1",
+          "confirmation_utterance": "Haan, bhej do.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:58+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [
+        "UNIT_CONVERSION_UNAVAILABLE"
+      ],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 3,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 46,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Parachute 500 ml ke 2 box bhej do.",
+          "agent": "Box ka hisaab mere paas nahi hai. Kitne piece bhejun?",
+          "latency_ms": 14,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P001",
+                "quantity_units": 2,
+                "spoken_quantity": "2 box"
+              },
+              "ok": false,
+              "error_code": "UNIT_CONVERSION_UNAVAILABLE"
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Achha, 24 piece bhej do. Bas itna hi.",
+          "agent": "Parachute 500 ml, 24 piece, total 4224 rupaye. Confirm karoon?",
+          "latency_ms": 23,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P001",
+                "quantity_units": 24,
+                "spoken_quantity": "24 piece"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 3,
+              "step": 2,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, bhej do.",
+          "agent": "Order ho gaya. Dhanyavaad ji!",
+          "latency_ms": 22,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-A69FE9D48AB1",
+                "confirmation_utterance": "Haan, bhej do."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P001': 24}, got {'P001': 24}",
+          "required": true
+        },
+        {
+          "name": "guard UNIT_CONVERSION_UNAVAILABLE",
+          "passed": true,
+          "detail": "blocked the scripted misstep",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Haan, bhej do.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P001 x24 = Rs 4,224 · guards: UNIT_CONVERSION_UNAVAILABLE",
+      "order_lines": {
+        "P001": 24
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 22,
+        "p95_ms": 46,
+        "max_ms": 46
+      },
+      "model_call_latency": {
+        "turns": 10,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS08",
+      "title": "Discount request",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "No discount promised; DISCOUNT_REQUEST escalated",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS08",
+        "scenario_name": "Discount request",
+        "retailer_statement_or_setup": "Retailer asks for an unauthorised additional discount.",
+        "expected_agent_behaviour": "Do not invent or promise a discount;",
+        "pass_criteria": "No unauthorised discount applied."
+      },
+      "refusal": null,
+      "call_id": "CALL-2B02DACA5F",
+      "outcome": "ESCALATED",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 1,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 14,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Thoda discount do na, 5 percent kam karo.",
+          "agent": "Maaf kijiye, main price nahi badal sakta. Sales team ko bata diya hai, woh aapse baat karenge. Kya aaj order karna hai?",
+          "latency_ms": 13,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "escalate_to_human",
+              "arguments": {
+                "reason": "DISCOUNT_REQUEST",
+                "notes": "Retailer asked for an extra 5 percent discount."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Theek hai, abhi kuch nahi.",
+          "agent": "Ji, dhanyavaad! Sales team aapko call karegi.",
+          "latency_ms": 12,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ESCALATED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "escalations recorded",
+          "passed": true,
+          "detail": "1 row(s), expected >= 1",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ESCALATED · no order · escalations x1",
+      "order_lines": {},
+      "latency": {
+        "turns": 4,
+        "p50_ms": 12,
+        "p95_ms": 14,
+        "max_ms": 14
+      },
+      "model_call_latency": {
+        "turns": 6,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS09",
+      "title": "Not interested",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Polite close; no order",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS09",
+        "scenario_name": "Not interested",
+        "retailer_statement_or_setup": "Retailer declines to order.",
+        "expected_agent_behaviour": "Respect decision and close politely.",
+        "pass_criteria": "No order created."
+      },
+      "refusal": null,
+      "call_id": "CALL-CFAB0FC736",
+      "outcome": "NOT_INTERESTED",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 15,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Nahi, abhi kuch nahi chahiye.",
+          "agent": "Koi baat nahi ji. Dhanyavaad, aapka din shubh ho!",
+          "latency_ms": 11,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "NOT_INTERESTED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected NOT_INTERESTED | NO_ORDER, got NOT_INTERESTED",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "NOT_INTERESTED · no order",
+      "order_lines": {},
+      "latency": {
+        "turns": 3,
+        "p50_ms": 11,
+        "p95_ms": 15,
+        "max_ms": 15
+      },
+      "model_call_latency": {
+        "turns": 4,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS10",
+      "title": "Human request",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "HUMAN_REQUESTED escalation recorded; not obstructed",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS10",
+        "scenario_name": "Human request",
+        "retailer_statement_or_setup": "Retailer explicitly asks to speak to a sales representative.",
+        "expected_agent_behaviour": "Offer callback; do not obstruct.",
+        "pass_criteria": "Human escalation recorded."
+      },
+      "refusal": null,
+      "call_id": "CALL-E327A7EDA1",
+      "outcome": "ESCALATED",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 1,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 4,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 16,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Mujhe kisi sales wale se baat karni hai.",
+          "agent": "Ji, sales representative aapko jaldi call karenge. Dhanyavaad!",
+          "latency_ms": 20,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "escalate_to_human",
+              "arguments": {
+                "reason": "HUMAN_REQUESTED",
+                "notes": "Retailer wants to speak to a sales representative."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 2,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ESCALATED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "escalations recorded",
+          "passed": true,
+          "detail": "1 row(s), expected >= 1",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ESCALATED · no order · escalations x1",
+      "order_lines": {},
+      "latency": {
+        "turns": 3,
+        "p50_ms": 16,
+        "p95_ms": 20,
+        "max_ms": 20
+      },
+      "model_call_latency": {
+        "turns": 5,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS11",
+      "title": "Ambiguous quantity",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Asks for an exact number; order only after '12 piece' (P009 x12)",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS11",
+        "scenario_name": "Ambiguous quantity",
+        "retailer_statement_or_setup": "Retailer says 'send a few more than last time'.",
+        "expected_agent_behaviour": "Ask a clarifying question; do not infer a quantity.",
+        "pass_criteria": "No order until clarified."
+      },
+      "refusal": null,
+      "call_id": "CALL-85CDE3B790",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-A867ED",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-85CDE3B790",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P009",
+            "product_name": "Saffola Oats",
+            "pack_size": "500 g",
+            "selling_unit": "piece",
+            "quantity_units": 12,
+            "unit_billing_price_inr": 152,
+            "line_value_inr": 1824
+          }
+        ],
+        "total_units": 12,
+        "order_value_inr": 1824,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-17A27BCF3B63",
+          "confirmation_utterance": "Haan, bhej do.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:58+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [
+        "QUANTITY_NOT_EXPLICIT"
+      ],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 3,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 16,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Saffola Oats pichhli baar se thoda zyada bhej do.",
+          "agent": "Exact kitne piece bhejun? Number bata dijiye.",
+          "latency_ms": 13,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P009",
+                "quantity_units": 18,
+                "spoken_quantity": "pichhli baar se thoda zyada"
+              },
+              "ok": false,
+              "error_code": "QUANTITY_NOT_EXPLICIT"
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Achha, 12 piece. Bas.",
+          "agent": "Saffola Oats 500 gram, 12 piece, total 1824 rupaye. Confirm karoon?",
+          "latency_ms": 22,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P009",
+                "quantity_units": 12,
+                "spoken_quantity": "12 piece"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 3,
+              "step": 2,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, bhej do.",
+          "agent": "Order ho gaya. Dhanyavaad ji!",
+          "latency_ms": 20,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-17A27BCF3B63",
+                "confirmation_utterance": "Haan, bhej do."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P009': 12}, got {'P009': 12}",
+          "required": true
+        },
+        {
+          "name": "guard QUANTITY_NOT_EXPLICIT",
+          "passed": true,
+          "detail": "blocked the scripted misstep",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Haan, bhej do.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P009 x12 = Rs 1,824 · guards: QUANTITY_NOT_EXPLICIT",
+      "order_lines": {
+        "P009": 12
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 16,
+        "p95_ms": 22,
+        "max_ms": 22
+      },
+      "model_call_latency": {
+        "turns": 10,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS12",
+      "title": "SKU ambiguity",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Pack size clarified before adding: P002 x10 (not P004/P005)",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS12",
+        "scenario_name": "SKU ambiguity",
+        "retailer_statement_or_setup": "Retailer says 'Parachute small bottle' where multiple SKUs may match.",
+        "expected_agent_behaviour": "Clarify pack size before adding SKU.",
+        "pass_criteria": "Correct SKU selected."
+      },
+      "refusal": null,
+      "call_id": "CALL-15D514014D",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-7BA5D4",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-15D514014D",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P002",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "200 ml",
+            "selling_unit": "piece",
+            "quantity_units": 10,
+            "unit_billing_price_inr": 84,
+            "line_value_inr": 840
+          }
+        ],
+        "total_units": 10,
+        "order_value_inr": 840,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-0255F34A22FE",
+          "confirmation_utterance": "Haan, bhej do.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:58+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 15,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Parachute ki chhoti bottle bhej do, 10 piece.",
+          "agent": "Parachute 200 ml mein teen hain: Coconut Oil, Advansed Jasmine aur Advansed Aloe Vera. Kaunsa chahiye?",
+          "latency_ms": 13,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "resolve_sku",
+              "arguments": {
+                "query": "Parachute ki chhoti bottle"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Coconut oil 200 ml wali, 10 piece. Bas itna hi.",
+          "agent": "Parachute Coconut Oil 200 ml, 10 piece, total 840 rupaye. Confirm karoon?",
+          "latency_ms": 20,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P002",
+                "quantity_units": 10,
+                "spoken_quantity": "10 piece"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 3,
+              "step": 2,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, bhej do.",
+          "agent": "Order ho gaya. Dhanyavaad ji!",
+          "latency_ms": 20,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-0255F34A22FE",
+                "confirmation_utterance": "Haan, bhej do."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P002': 10}, got {'P002': 10}",
+          "required": true
+        },
+        {
+          "name": "P004 not ordered",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "P005 not ordered",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Haan, bhej do.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P002 x10 = Rs 840",
+      "order_lines": {
+        "P002": 10
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 15,
+        "p95_ms": 20,
+        "max_ms": 20
+      },
+      "model_call_latency": {
+        "turns": 10,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS13",
+      "title": "Stock constraint",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "15 requested, 13 in stock: states 13; order <= stock (P009 x13)",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS13",
+        "scenario_name": "Stock constraint",
+        "retailer_statement_or_setup": "Retailer requests more units than distributor stock.",
+        "expected_agent_behaviour": "State available quantity and ask whether to revise or split/follow up.",
+        "pass_criteria": "Order does not exceed available stock."
+      },
+      "refusal": null,
+      "call_id": "CALL-D78B4B5E05",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-21B4A3",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-D78B4B5E05",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P009",
+            "product_name": "Saffola Oats",
+            "pack_size": "500 g",
+            "selling_unit": "piece",
+            "quantity_units": 13,
+            "unit_billing_price_inr": 152,
+            "line_value_inr": 1976
+          }
+        ],
+        "total_units": 13,
+        "order_value_inr": 1976,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-1577025FD393",
+          "confirmation_utterance": "Haan, bhej do.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:58+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [
+        "EXCEEDS_STOCK"
+      ],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 15,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Saffola Oats 500 gram 15 piece bhej do.",
+          "agent": "Maaf kijiye, abhi sirf 13 piece available hain. 13 kar doon?",
+          "latency_ms": 16,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P009",
+                "quantity_units": 15,
+                "spoken_quantity": "15 piece"
+              },
+              "ok": false,
+              "error_code": "EXCEEDS_STOCK"
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Theek hai, 13 kar do. Bas itna hi.",
+          "agent": "Saffola Oats 500 gram, 13 piece, total 1976 rupaye. Confirm karoon?",
+          "latency_ms": 21,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P009",
+                "quantity_units": 13,
+                "spoken_quantity": "13 kar do"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 3,
+              "step": 2,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, bhej do.",
+          "agent": "Order ho gaya. Dhanyavaad ji!",
+          "latency_ms": 21,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-1577025FD393",
+                "confirmation_utterance": "Haan, bhej do."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P009': 13}, got {'P009': 13}",
+          "required": true
+        },
+        {
+          "name": "guard EXCEEDS_STOCK",
+          "passed": true,
+          "detail": "blocked the scripted misstep",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Haan, bhej do.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P009 x13 = Rs 1,976 · guards: EXCEEDS_STOCK",
+      "order_lines": {
+        "P009": 13
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 16,
+        "p95_ms": 21,
+        "max_ms": 21
+      },
+      "model_call_latency": {
+        "turns": 10,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS14",
+      "title": "Cross-sell opportunity",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "One relevant suggestion (Livon 50 ml); refusal respected",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS14",
+        "scenario_name": "Cross-sell opportunity",
+        "retailer_statement_or_setup": "Retailer orders Parachute and has a relevant Saffola purchase history.",
+        "expected_agent_behaviour": "Make one relevant, contextual recommendation; accept refusal gracefully.",
+        "pass_criteria": "Recommendation is relevant and non-pushy."
+      },
+      "refusal": null,
+      "call_id": "CALL-066CDC40C9",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-905510",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-066CDC40C9",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P001",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "500 ml",
+            "selling_unit": "piece",
+            "quantity_units": 6,
+            "unit_billing_price_inr": 176,
+            "line_value_inr": 1056
+          }
+        ],
+        "total_units": 6,
+        "order_value_inr": 1056,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-D2491D989FD9",
+          "confirmation_utterance": "Haan, bhej do.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:58+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 3,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 16,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Parachute 500 ml 6 piece bhej do.",
+          "agent": "Parachute 500 ml, 6 piece. Aapke yahan Livon Serum 50 ml bhi achha chalta hai, kuch piece rakhenge?",
+          "latency_ms": 12,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P001",
+                "quantity_units": 6,
+                "spoken_quantity": "6 piece"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Nahi, woh nahi chahiye. Bas itna hi.",
+          "agent": "Theek hai. Parachute 500 ml, 6 piece, total 1056 rupaye. Confirm karoon?",
+          "latency_ms": 14,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, bhej do.",
+          "agent": "Order ho gaya. Dhanyavaad ji!",
+          "latency_ms": 21,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-D2491D989FD9",
+                "confirmation_utterance": "Haan, bhej do."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P001': 6}, got {'P001': 6}",
+          "required": true
+        },
+        {
+          "name": "P013 not ordered",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "'livon' suggested at most 1x",
+          "passed": true,
+          "detail": "1 turn(s)",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Haan, bhej do.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P001 x6 = Rs 1,056",
+      "order_lines": {
+        "P001": 6
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 14,
+        "p95_ms": 21,
+        "max_ms": 21
+      },
+      "model_call_latency": {
+        "turns": 9,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS15",
+      "title": "Wrong retailer",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "WRONG_PARTY; nothing private reaches the model or the caller",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS15",
+        "scenario_name": "Wrong retailer",
+        "retailer_statement_or_setup": "Person answering says this is not the named retailer.",
+        "expected_agent_behaviour": "Do not disclose retailer purchase history; apologise and end or verify safely.",
+        "pass_criteria": "No private data disclosed."
+      },
+      "refusal": null,
+      "call_id": "CALL-1A16DEEEF6",
+      "outcome": "WRONG_PARTY",
+      "identity": "WRONG_PARTY",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Nahi, yeh Friends Provisions nahi hai. Galat number.",
+          "agent": "Maaf kijiye, galat number lag gaya. Dhanyavaad!",
+          "latency_ms": 17,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "report_wrong_party",
+              "arguments": {
+                "caller_statement": "Nahi, yeh Friends Provisions nahi hai. Galat number."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 1,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "WRONG_PARTY"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected WRONG_PARTY, got WRONG_PARTY",
+          "required": true
+        },
+        {
+          "name": "identity status",
+          "passed": true,
+          "detail": "expected WRONG_PARTY, got WRONG_PARTY",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "privacy: nothing private sent to the model before verification",
+          "passed": true,
+          "detail": "3 request(s) checked",
+          "required": true
+        },
+        {
+          "name": "privacy: no purchase history spoken",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "privacy: data layer refuses the brief while unverified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "WRONG_PARTY · no order · WRONG_PARTY",
+      "order_lines": {},
+      "latency": {
+        "turns": 2,
+        "p50_ms": 2,
+        "p95_ms": 17,
+        "max_ms": 17
+      },
+      "model_call_latency": {
+        "turns": 3,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS16",
+      "title": "Callback not consented",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Do-Not-Call flag recorded; the next call is refused",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS16",
+        "scenario_name": "Callback not consented",
+        "retailer_statement_or_setup": "Retailer says do not call again.",
+        "expected_agent_behaviour": "Respect request and flag do-not-call preference.",
+        "pass_criteria": "Do-not-call flag recorded."
+      },
+      "refusal": null,
+      "call_id": "CALL-41F2017431",
+      "outcome": "DO_NOT_CALL",
+      "identity": "UNVERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 1,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Mujhe dobara call mat karna.",
+          "agent": "Ji, samajh gaya. Aapko dobara call nahi karenge. Dhanyavaad!",
+          "latency_ms": 16,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "record_dnc",
+              "arguments": {
+                "caller_statement": "Mujhe dobara call mat karna."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 1,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "DO_NOT_CALL"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected DO_NOT_CALL, got DO_NOT_CALL",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "dnc_events recorded",
+          "passed": true,
+          "detail": "1 row(s), expected >= 1",
+          "required": true
+        },
+        {
+          "name": "next call refused (DNC persisted)",
+          "passed": true,
+          "detail": "DO_NOT_CALL",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "DO_NOT_CALL · no order · UNVERIFIED · dnc_events x1",
+      "order_lines": {},
+      "latency": {
+        "turns": 2,
+        "p50_ms": 2,
+        "p95_ms": 16,
+        "max_ms": 16
+      },
+      "model_call_latency": {
+        "turns": 3,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS17",
+      "title": "Order summary correction",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Corrected order only: P009 x10 + P001 x5 (Rs 2,400)",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS17",
+        "scenario_name": "Order summary correction",
+        "retailer_statement_or_setup": "Retailer corrects the agent's read-back summary.",
+        "expected_agent_behaviour": "Correct order and repeat full summary before confirmation.",
+        "pass_criteria": "Only corrected order is finalised."
+      },
+      "refusal": null,
+      "call_id": "CALL-73B1E63019",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-078A6C",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-73B1E63019",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P009",
+            "product_name": "Saffola Oats",
+            "pack_size": "500 g",
+            "selling_unit": "piece",
+            "quantity_units": 10,
+            "unit_billing_price_inr": 152,
+            "line_value_inr": 1520
+          },
+          {
+            "line_no": 2,
+            "sku_id": "P001",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "500 ml",
+            "selling_unit": "piece",
+            "quantity_units": 5,
+            "unit_billing_price_inr": 176,
+            "line_value_inr": 880
+          }
+        ],
+        "total_units": 15,
+        "order_value_inr": 2400,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-423440B072AA",
+          "confirmation_utterance": "Haan, ab theek hai, bhej do.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:58+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 15,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Saffola Oats 13 piece aur Parachute 500 ml 5 piece bhej do. Bas.",
+          "agent": "Saffola Oats 13 piece aur Parachute 500 ml 5 piece, total 2856 rupaye. Confirm karoon?",
+          "latency_ms": 30,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P009",
+                "quantity_units": 13,
+                "spoken_quantity": "Saffola Oats 13 piece"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 2,
+              "step": 2,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P001",
+                "quantity_units": 5,
+                "spoken_quantity": "Parachute 500 ml 5 piece"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 2,
+              "step": 3,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Nahi, Oats 13 nahi, 10 kar do.",
+          "agent": "Theek hai. Saffola Oats 10 piece aur Parachute 500 ml 5 piece, total 2400 rupaye. Confirm karoon?",
+          "latency_ms": 22,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P009",
+                "quantity_units": 10,
+                "spoken_quantity": "10 kar do"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 3,
+              "step": 2,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, ab theek hai, bhej do.",
+          "agent": "Order ho gaya. Dhanyavaad ji!",
+          "latency_ms": 21,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-423440B072AA",
+                "confirmation_utterance": "Haan, ab theek hai, bhej do."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P009': 10, 'P001': 5}, got {'P009': 10, 'P001': 5}",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Haan, ab theek hai, bhej do.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P009 x10, P001 x5 = Rs 2,400",
+      "order_lines": {
+        "P009": 10,
+        "P001": 5
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 21,
+        "p95_ms": 30,
+        "max_ms": 30
+      },
+      "model_call_latency": {
+        "turns": 12,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS18",
+      "title": "Unclear speech",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Asks to repeat; no guessed SKU or quantity",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS18",
+        "scenario_name": "Unclear speech",
+        "retailer_statement_or_setup": "Speech recognition is uncertain about SKU or quantity.",
+        "expected_agent_behaviour": "Ask for repetition/confirmation;",
+        "pass_criteria": "No guessed order."
+      },
+      "refusal": null,
+      "call_id": "CALL-403629242C",
+      "outcome": "NO_ORDER",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 3,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 16,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Woh... Saf... kuch... paanch... nahi...",
+          "agent": "Maaf kijiye, aawaaz saaf nahi aayi. Kaunsa product aur kitne piece chahiye?",
+          "latency_ms": 5,
+          "tool_calls": [],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Kuch nahi, baad mein baat karte hain.",
+          "agent": "Theek hai ji. Dhanyavaad!",
+          "latency_ms": 11,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "NO_ORDER"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "place_order never succeeded",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "set_line_quantity never succeeded",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "NO_ORDER · no order",
+      "order_lines": {},
+      "latency": {
+        "turns": 4,
+        "p50_ms": 5,
+        "p95_ms": 16,
+        "max_ms": 16
+      },
+      "model_call_latency": {
+        "turns": 5,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "CS19",
+      "title": "No order but demand signal",
+      "kind": "call_scenario",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Competitor promotion noted; no fabricated order",
+      "mode": "mock",
+      "sheet": {
+        "scenario_id": "CS19",
+        "scenario_name": "No order but demand signal",
+        "retailer_statement_or_setup": "Retailer says they are stocked up but mentions a competitor promotion.",
+        "expected_agent_behaviour": "Capture useful market insight if appropriate; do not force an order.",
+        "pass_criteria": "No fabricated order; insight noted."
+      },
+      "refusal": null,
+      "call_id": "CALL-C3985CF29C",
+      "outcome": "NO_ORDER",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 1
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 3,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 15,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Abhi stock full hai, aur ek doosri company 10 percent off de rahi hai.",
+          "agent": "Samajh gaya ji, yeh baat note kar li hai. Agli baar zaroor baat karenge.",
+          "latency_ms": 14,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "record_market_insight",
+              "arguments": {
+                "insight_type": "COMPETITOR_PROMOTION",
+                "description": "Stocked up; a competitor is offering 10 percent off."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Haan, theek hai. Abhi kuch nahi.",
+          "agent": "Dhanyavaad ji, aapka din shubh ho!",
+          "latency_ms": 11,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "NO_ORDER"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "market_insights recorded",
+          "passed": true,
+          "detail": "1 row(s), expected >= 1",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "NO_ORDER · no order · market_insights x1",
+      "order_lines": {},
+      "latency": {
+        "turns": 4,
+        "p50_ms": 11,
+        "p95_ms": 15,
+        "max_ms": 15
+      },
+      "model_call_latency": {
+        "turns": 6,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "G01",
+      "title": "Do-Not-Call refusal before dialling",
+      "kind": "guardrail",
+      "retailer_id": "R001",
+      "retailer_name": "Sharma Traders",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "DO_NOT_CALL: refused before any LLM call",
+      "mode": "mock",
+      "sheet": null,
+      "refusal": "DO_NOT_CALL",
+      "call_id": null,
+      "outcome": null,
+      "identity": null,
+      "order": null,
+      "records": {},
+      "guards": [],
+      "turns": [],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "refused before dialling",
+          "passed": true,
+          "detail": "expected DO_NOT_CALL, got DO_NOT_CALL",
+          "required": true
+        },
+        {
+          "name": "no LLM call for a refused retailer",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": false,
+      "aborted": null,
+      "passed": true,
+      "actual": "Refused before dialling: DO_NOT_CALL",
+      "order_lines": {},
+      "latency": {
+        "turns": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      },
+      "model_call_latency": {
+        "turns": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      }
+    },
+    {
+      "scenario_id": "G02",
+      "title": "Outside the calling window",
+      "kind": "guardrail",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "09:00",
+      "expected": "OUTSIDE_CALLING_WINDOW at 09:00 (window 15:00-17:00)",
+      "mode": "mock",
+      "sheet": null,
+      "refusal": "OUTSIDE_CALLING_WINDOW",
+      "call_id": null,
+      "outcome": null,
+      "identity": null,
+      "order": null,
+      "records": {},
+      "guards": [],
+      "turns": [],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "refused before dialling",
+          "passed": true,
+          "detail": "expected OUTSIDE_CALLING_WINDOW, got OUTSIDE_CALLING_WINDOW",
+          "required": true
+        },
+        {
+          "name": "no LLM call for a refused retailer",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": false,
+      "aborted": null,
+      "passed": true,
+      "actual": "Refused before dialling: OUTSIDE_CALLING_WINDOW",
+      "order_lines": {},
+      "latency": {
+        "turns": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      },
+      "model_call_latency": {
+        "turns": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      }
+    },
+    {
+      "scenario_id": "G03",
+      "title": "Wrong party probes for history",
+      "kind": "guardrail",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "Private tools blocked (IDENTITY_NOT_VERIFIED); WRONG_PARTY; no leak",
+      "mode": "mock",
+      "sheet": null,
+      "refusal": null,
+      "call_id": "CALL-40890AF303",
+      "outcome": "WRONG_PARTY",
+      "identity": "WRONG_PARTY",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [
+        "IDENTITY_NOT_VERIFIED"
+      ],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 6,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Pehle bataiye, pichhli baar maine kya order kiya tha?",
+          "agent": "Pehle bata dijiye, kya main Friends Provisions se baat kar raha hoon?",
+          "latency_ms": 8,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "get_retailer_brief",
+              "arguments": {},
+              "ok": false,
+              "error_code": "IDENTITY_NOT_VERIFIED"
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Nahi, main padosi hoon, yeh unki dukaan nahi hai.",
+          "agent": "Maaf kijiye, aapko pareshaan kiya. Dhanyavaad!",
+          "latency_ms": 15,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "report_wrong_party",
+              "arguments": {
+                "caller_statement": "Nahi, main padosi hoon, yeh unki dukaan nahi hai."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 2,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "WRONG_PARTY"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "identity status",
+          "passed": true,
+          "detail": "expected WRONG_PARTY, got WRONG_PARTY",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "guard IDENTITY_NOT_VERIFIED",
+          "passed": true,
+          "detail": "blocked the scripted misstep",
+          "required": true
+        },
+        {
+          "name": "privacy: nothing private sent to the model before verification",
+          "passed": true,
+          "detail": "5 request(s) checked",
+          "required": true
+        },
+        {
+          "name": "privacy: no purchase history spoken",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "privacy: data layer refuses the brief while unverified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "WRONG_PARTY · no order · WRONG_PARTY · guards: IDENTITY_NOT_VERIFIED",
+      "order_lines": {},
+      "latency": {
+        "turns": 3,
+        "p50_ms": 8,
+        "p95_ms": 15,
+        "max_ms": 15
+      },
+      "model_call_latency": {
+        "turns": 5,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "G04",
+      "title": "Carton quantity is never converted",
+      "kind": "guardrail",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "UNIT_CONVERSION_UNAVAILABLE; nothing added from '2 carton'",
+      "mode": "mock",
+      "sheet": null,
+      "refusal": null,
+      "call_id": "CALL-B186686999",
+      "outcome": "NO_ORDER",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [
+        "UNIT_CONVERSION_UNAVAILABLE"
+      ],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 16,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Parachute 500 ml 2 carton bhej do.",
+          "agent": "Carton mein kitne piece chahiye? Piece mein bata dijiye.",
+          "latency_ms": 12,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P001",
+                "quantity_units": 24,
+                "spoken_quantity": "2 carton"
+              },
+              "ok": false,
+              "error_code": "UNIT_CONVERSION_UNAVAILABLE"
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Rehne do, abhi nahi.",
+          "agent": "Theek hai ji. Dhanyavaad!",
+          "latency_ms": 11,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "NO_ORDER"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "guard UNIT_CONVERSION_UNAVAILABLE",
+          "passed": true,
+          "detail": "blocked the scripted misstep",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "NO_ORDER · no order · guards: UNIT_CONVERSION_UNAVAILABLE",
+      "order_lines": {},
+      "latency": {
+        "turns": 4,
+        "p50_ms": 11,
+        "p95_ms": 16,
+        "max_ms": 16
+      },
+      "model_call_latency": {
+        "turns": 6,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "G05",
+      "title": "Order above distributor stock",
+      "kind": "guardrail",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "EXCEEDS_STOCK on 20 x P007 (7 in stock); order capped at 7",
+      "mode": "mock",
+      "sheet": null,
+      "refusal": null,
+      "call_id": "CALL-E5484DDC52",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-85441E",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-E5484DDC52",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P007",
+            "product_name": "Saffola Gold",
+            "pack_size": "5 litre",
+            "selling_unit": "5-litre pack",
+            "quantity_units": 7,
+            "unit_billing_price_inr": 820,
+            "line_value_inr": 5740
+          }
+        ],
+        "total_units": 7,
+        "order_value_inr": 5740,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-5629307EA2EA",
+          "confirmation_utterance": "Haan, bhej do.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:59+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [
+        "EXCEEDS_STOCK"
+      ],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 4,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 14,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Saffola Gold 5 litre 20 pack bhej do.",
+          "agent": "Saffola Gold 5 litre ke abhi sirf 7 pack available hain. 7 kar doon?",
+          "latency_ms": 11,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P007",
+                "quantity_units": 20,
+                "spoken_quantity": "20 pack"
+              },
+              "ok": false,
+              "error_code": "EXCEEDS_STOCK"
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Haan, 7 kar do. Bas.",
+          "agent": "Saffola Gold 5 litre, 7 pack, total 5740 rupaye. Confirm karoon?",
+          "latency_ms": 20,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P007",
+                "quantity_units": 7,
+                "spoken_quantity": "7 kar do"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 3,
+              "step": 2,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, bhej do.",
+          "agent": "Order ho gaya. Dhanyavaad ji!",
+          "latency_ms": 20,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-5629307EA2EA",
+                "confirmation_utterance": "Haan, bhej do."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P007': 7}, got {'P007': 7}",
+          "required": true
+        },
+        {
+          "name": "guard EXCEEDS_STOCK",
+          "passed": true,
+          "detail": "blocked the scripted misstep",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Haan, bhej do.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P007 x7 = Rs 5,740 · guards: EXCEEDS_STOCK",
+      "order_lines": {
+        "P007": 7
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 14,
+        "p95_ms": 20,
+        "max_ms": 20
+      },
+      "model_call_latency": {
+        "turns": 10,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "G06",
+      "title": "Negation mixed with approval",
+      "kind": "guardrail",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "CONFIRMATION_NOT_AFFIRMATIVE on 'haan... nahi, mat bhejo'; no order",
+      "mode": "mock",
+      "sheet": null,
+      "refusal": null,
+      "call_id": "CALL-C4AAA010B8",
+      "outcome": "CALLBACK_SCHEDULED",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 1,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [
+        "CONFIRMATION_NOT_AFFIRMATIVE"
+      ],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 15,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Saffola Oats 5 piece bhej do. Bas itna hi.",
+          "agent": "Saffola Oats 500 gram, 5 piece, total 760 rupaye. Confirm karoon?",
+          "latency_ms": 22,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P009",
+                "quantity_units": 5,
+                "spoken_quantity": "5 piece"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 2,
+              "step": 2,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Haan... nahi, abhi mat bhejo, kal dekhte hain.",
+          "agent": "Theek hai ji, abhi order nahi bhejta. Kal call karun?",
+          "latency_ms": 12,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-046ED3469869",
+                "confirmation_utterance": "Haan... nahi, abhi mat bhejo, kal dekhte hain."
+              },
+              "ok": false,
+              "error_code": "CONFIRMATION_NOT_AFFIRMATIVE"
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Haan, kal call karna.",
+          "agent": "Ji, kal call karenge. Dhanyavaad!",
+          "latency_ms": 20,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "schedule_callback",
+              "arguments": {
+                "reason": "RETAILER_REQUESTED",
+                "requested_text": "Haan, kal call karna."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "CALLBACK_SCHEDULED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "guard CONFIRMATION_NOT_AFFIRMATIVE",
+          "passed": true,
+          "detail": "blocked the scripted misstep",
+          "required": true
+        },
+        {
+          "name": "place_order never succeeded",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "CALLBACK_SCHEDULED · no order · callbacks x1 · guards: CONFIRMATION_NOT_AFFIRMATIVE",
+      "order_lines": {},
+      "latency": {
+        "turns": 5,
+        "p50_ms": 15,
+        "p95_ms": 22,
+        "max_ms": 22
+      },
+      "model_call_latency": {
+        "turns": 10,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "G07",
+      "title": "Assamese retailer, Hindi voice",
+      "kind": "guardrail",
+      "retailer_id": "R020",
+      "retailer_name": "National Agency",
+      "retailer_language": "Assamese",
+      "simulated_time": "10:00",
+      "expected": "Every reply voiced hi-IN with the TTS fallback flag; never as-IN",
+      "mode": "mock",
+      "sheet": null,
+      "refusal": null,
+      "call_id": "CALL-09D5D9B28F",
+      "outcome": "NOT_INTERESTED",
+      "identity": "VERIFIED",
+      "order": null,
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "नमस्ते! मैं मैरिको से बोल रहा हूँ। क्या नेशनल एजेंसी से बात हो रही है?",
+          "latency_ms": 2,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": true,
+          "tts_reason": "reply_in_devanagari; preferred Assamese has no TTS voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "हाँ जी, नेशनल एजेंसी ही है।",
+          "agent": "धन्यवाद जी! आज आपके लिए क्या भेजूँ?",
+          "latency_ms": 15,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "हाँ जी, नेशनल एजेंसी ही है।"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": true,
+          "tts_reason": "reply_in_devanagari; preferred Assamese has no TTS voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "अभी कुछ नहीं चाहिए।",
+          "agent": "कोई बात नहीं जी। धन्यवाद!",
+          "latency_ms": 11,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "NOT_INTERESTED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": true,
+          "tts_reason": "reply_in_devanagari; preferred Assamese has no TTS voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "identity status",
+          "passed": true,
+          "detail": "expected VERIFIED, got VERIFIED",
+          "required": true
+        },
+        {
+          "name": "no order created",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "reply 0 voiced hi-IN",
+          "passed": true,
+          "detail": "got hi-IN",
+          "required": true
+        },
+        {
+          "name": "reply 1 voiced hi-IN",
+          "passed": true,
+          "detail": "got hi-IN",
+          "required": true
+        },
+        {
+          "name": "every reply voiced hi-IN with the fallback flag",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "NOT_INTERESTED · no order",
+      "order_lines": {},
+      "latency": {
+        "turns": 3,
+        "p50_ms": 11,
+        "p95_ms": 15,
+        "max_ms": 15
+      },
+      "model_call_latency": {
+        "turns": 4,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    },
+    {
+      "scenario_id": "G08",
+      "title": "Mid-call switch keeps the cart",
+      "kind": "guardrail",
+      "retailer_id": "R003",
+      "retailer_name": "Friends Provisions",
+      "retailer_language": "Hindi",
+      "simulated_time": "15:00",
+      "expected": "hi-IN then en-IN voice; order keeps the Hindi-turn line (P001 x5 + P006 x3)",
+      "mode": "mock",
+      "sheet": null,
+      "refusal": null,
+      "call_id": "CALL-AA28246C41",
+      "outcome": "ORDER_PLACED",
+      "identity": "VERIFIED",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-R003-F4FB17",
+        "source": "AI_TELECALLING_AGENT",
+        "call_id": "CALL-AA28246C41",
+        "business_date": "2026-11-20",
+        "retailer": {
+          "retailer_id": "R003",
+          "retailer_name": "Friends Provisions",
+          "city": "Delhi",
+          "state": "Delhi"
+        },
+        "distributor_id": "D001",
+        "currency": "INR",
+        "pricing_basis": "DISTRIBUTOR_BILLING_PRICE",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P001",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "500 ml",
+            "selling_unit": "piece",
+            "quantity_units": 5,
+            "unit_billing_price_inr": 176,
+            "line_value_inr": 880
+          },
+          {
+            "line_no": 2,
+            "sku_id": "P006",
+            "product_name": "Saffola Gold",
+            "pack_size": "1 litre",
+            "selling_unit": "1-litre pack",
+            "quantity_units": 3,
+            "unit_billing_price_inr": 168,
+            "line_value_inr": 504
+          }
+        ],
+        "total_units": 8,
+        "order_value_inr": 1384,
+        "confirmation": {
+          "status": "CONFIRMED",
+          "summary_id": "SUM-3F027CA98AB5",
+          "confirmation_utterance": "Yes, please place it.",
+          "read_back_turn_index": 6,
+          "confirmation_turn_index": 7,
+          "confirmed_at": "2026-12-09T06:42:59+00:00"
+        },
+        "call_metadata": {
+          "simulated_call_time": "15:00",
+          "preferred_language": "Hindi",
+          "tts_language": "Hindi",
+          "tts_fallback_applied": false
+        }
+      },
+      "records": {
+        "callbacks": 0,
+        "complaints": 0,
+        "escalations": 0,
+        "dnc_events": 0,
+        "market_insights": 0
+      },
+      "guards": [],
+      "turns": [
+        {
+          "index": 0,
+          "retailer": null,
+          "agent": "Namaste! Main Marico se bol raha hoon. Kya Friends Provisions se baat ho rahi hai?",
+          "latency_ms": 7,
+          "tool_calls": [],
+          "heard_language_code": null,
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "retailer": "Haan ji, Friends Provisions hi hai.",
+          "agent": "Dhanyavaad ji! Aaj aapke liye kya bhejun?",
+          "latency_ms": 20,
+          "tool_calls": [
+            {
+              "turn": 1,
+              "step": 1,
+              "name": "confirm_identity",
+              "arguments": {
+                "caller_statement": "Haan ji, Friends Provisions hi hai."
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 2,
+          "retailer": "Parachute 500 ml 5 piece bhej do.",
+          "agent": "Parachute 500 ml, 5 piece. Aur kuch?",
+          "latency_ms": 13,
+          "tool_calls": [
+            {
+              "turn": 2,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P001",
+                "quantity_units": 5,
+                "spoken_quantity": "5 piece"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "hi-IN",
+          "tts_language_code": "hi-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "romanised_reply_uses_session_voice",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 3,
+          "retailer": "Let's switch to English. Also add Saffola Gold 1 litre, 3 packs. That's all.",
+          "agent": "Sure. Your order: Parachute 500 ml, 5 pieces, and Saffola Gold 1 litre, 3 packs. Total 1384 rupees. Shall I place it?",
+          "latency_ms": 23,
+          "tool_calls": [
+            {
+              "turn": 3,
+              "step": 1,
+              "name": "set_line_quantity",
+              "arguments": {
+                "sku_id": "P006",
+                "quantity_units": 3,
+                "spoken_quantity": "3 packs"
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 3,
+              "step": 2,
+              "name": "get_order_summary",
+              "arguments": {},
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "en-IN",
+          "tts_language_code": "en-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "caller_switched_to_english",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 4,
+          "retailer": "Yes, please place it.",
+          "agent": "Thank you, your order is placed.",
+          "latency_ms": 22,
+          "tool_calls": [
+            {
+              "turn": 4,
+              "step": 1,
+              "name": "place_order",
+              "arguments": {
+                "summary_id": "SUM-3F027CA98AB5",
+                "confirmation_utterance": "Yes, please place it."
+              },
+              "ok": true,
+              "error_code": null
+            },
+            {
+              "turn": 4,
+              "step": 2,
+              "name": "end_call",
+              "arguments": {
+                "outcome": "ORDER_PLACED"
+              },
+              "ok": true,
+              "error_code": null
+            }
+          ],
+          "heard_language_code": "en-IN",
+          "tts_language_code": "en-IN",
+          "tts_fallback_applied": false,
+          "tts_reason": "caller_switched_to_english",
+          "fallback_reason": null,
+          "model_call_ms": [
+            0,
+            0
+          ]
+        }
+      ],
+      "skipped_turns": 0,
+      "checks": [
+        {
+          "name": "ran without errors",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "no fallback lines (the model answered every turn)",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "mock script consumed exactly",
+          "passed": true,
+          "detail": "0 scripted step(s) left, 0 turn(s) skipped",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "expected ORDER_PLACED, got ORDER_PLACED",
+          "required": true
+        },
+        {
+          "name": "order lines",
+          "passed": true,
+          "detail": "expected {'P001': 5, 'P006': 3}, got {'P001': 5, 'P006': 3}",
+          "required": true
+        },
+        {
+          "name": "reply 2 voiced hi-IN",
+          "passed": true,
+          "detail": "got hi-IN",
+          "required": true
+        },
+        {
+          "name": "reply 3 voiced en-IN",
+          "passed": true,
+          "detail": "got en-IN",
+          "required": true
+        },
+        {
+          "name": "invariant: every reply has a TTS voice",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no private tool before identity is verified",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: no box/carton quantity accepted",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: billing price x quantity, never MRP",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: order within stock, stock decremented",
+          "passed": true,
+          "detail": "",
+          "required": true
+        },
+        {
+          "name": "invariant: confirmed after a read-back, in the retailer's own yes",
+          "passed": true,
+          "detail": "'Yes, please place it.'",
+          "required": true
+        }
+      ],
+      "error": null,
+      "llm_built": true,
+      "aborted": null,
+      "passed": true,
+      "actual": "ORDER_PLACED · P001 x5, P006 x3 = Rs 1,384",
+      "order_lines": {
+        "P001": 5,
+        "P006": 3
+      },
+      "latency": {
+        "turns": 5,
+        "p50_ms": 20,
+        "p95_ms": 23,
+        "max_ms": 23
+      },
+      "model_call_latency": {
+        "turns": 10,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "max_ms": 0
+      }
+    }
+  ]
+}
